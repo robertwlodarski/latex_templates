@@ -1,0 +1,81 @@
+% !TEX program = pdflatex
+% The line above tells VS Code (LaTeX Workshop) to build this file with pdflatex
+% only: a letter has no bibliography, so the biber step of the default recipe is skipped.
+\documentclass[11pt, a4paper]{article}
+\usepackage{letterstyle}                    % Fonts, layout and letter commands
+
+%----------------------------------------------------------------
+% 1. SENDER (YOU): shown in the letterhead and below the signature
+%----------------------------------------------------------------
+\sendername{Rob Włodarski}
+\senderposition{PhD Candidate in Economics}
+\senderaddress{%
+    Faculty of Economics \\
+    University of Cambridge \\
+    Sidgwick Avenue \\
+    Cambridge CB3 9DD \\
+    United Kingdom}
+\senderemail{crsid@cam.ac.uk}
+\senderphone{+44 (0)7700 900000}
+\senderwebsite{www.example.com}             % Without https://
+
+%----------------------------------------------------------------
+% 2. RECIPIENT: name first, then position and postal address
+%----------------------------------------------------------------
+\recipient{Professor Jane Smith}{%
+    Chair of the Recruitment Committee \\
+    Department of Economics \\
+    University of Somewhere \\
+    1 Example Street \\
+    Somewhere AB1 2CD}
+
+%----------------------------------------------------------------
+% 3. DATE, SUBJECT LINE, LOGO & SIGNATURE
+%----------------------------------------------------------------
+\letterdate{\ukdate}                        % Today in British format, or e.g. \letterdate{14 November 2026}
+\subject{Application for the Position of Assistant Professor in Economics (Ref.~JX12345)}   % \subject{} to omit
+\letterlogo{letterhead/ucam-logo-colour-preferred.png}  % \letterlogo{} to omit
+% \signatureimage{letterhead/signature.png} % Optional scanned signature; otherwise blank space above your typed name
+% \setlength{\logowidth}{6cm}               % Logo size
+
+%----------------------------------------------------------------
+% Letter conventions (British)
+%   Salutation                          Complimentary close
+%   Dear Professor Smith,           ->  Yours sincerely,   (you know the name)
+%   Dear Sir or Madam,              ->  Yours faithfully,  (you do not know the name)
+%   Dear Members of the Committee,  ->  Yours faithfully,
+% Address people by title and surname (Professor/Dr/Ms/Mr Smith), not first name.
+%----------------------------------------------------------------
+
+\begin{document}
+
+\opening{Dear Professor Smith,}
+
+% Paragraph 1: the position you are applying for, where it was advertised, and who you are.
+I am writing to apply for the position of Assistant Professor in Economics at the University of Somewhere, as advertised on
+EconJobMarket under reference JX12345. I am a PhD candidate in Economics at the University of Cambridge, supervised by
+Professor A.~Supervisor, and I expect to complete my doctorate in the summer of 2027.
+
+% Paragraph 2: your research and job market paper: the question, the method, the main finding, and why it matters.
+My research lies in [field]. In my job market paper, \say{[Title]}, I study [question]. Using [data and method], I show that
+[main finding]. These results contribute to [literature or policy debate] by [contribution].
+
+% Paragraph 3: your research agenda beyond the job market paper.
+Beyond my job market paper, I am developing [other projects]. Over the next few years, I plan to [research agenda], which I
+believe would benefit from, and contribute to, the department's strengths in [area].
+
+% Paragraph 4: teaching experience and what you could teach.
+I have taught [courses] as a supervisor at Cambridge, and I would be glad to teach [courses] at both undergraduate and
+graduate level.
+
+% Paragraph 5: why this department, what is enclosed, references, and thanks.
+I would be delighted to join the Department of Economics at the University of Somewhere because of [specific reasons].
+Please find enclosed my curriculum vitae, job market paper, and research and teaching statements; my referees will send
+their letters of recommendation separately. Thank you for considering my application. I look forward to hearing from you.
+
+\closing{Yours sincerely,}
+
+\enclosures{Curriculum vitae; job market paper; research statement; teaching statement}
+% \cc{Professor John Doe, Placement Director}
+
+\end{document}

@@ -1,0 +1,226 @@
+% ==============================================================================
+% letterstyle.sty -- formal letter style
+% Typography follows the _paper template (Adobe Utopia, maroon accents).
+% ==============================================================================
+% Table of contents
+% 1. Document setup & typography
+% 2. Page layout, colours & links
+% 3. Graphics & lists
+% 4. Letter fields (set these in the preamble of letter.tex)
+% 5. Letter components (\opening, \closing, \enclosures, \cc)
+% 6. Page styles (first page vs. continuation pages)
+% 7. PDF metadata
+% ==============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{letterstyle}[2026/12/03 Formal letter style]
+
+
+% ------------------------------------------------------------------------------
+% 1. Document setup & typography
+% ------------------------------------------------------------------------------
+\RequirePackage[TS1, T1]{fontenc}               % Font encoding for output
+\RequirePackage[british]{babel}                 % British hyphenation
+\RequirePackage[adobe-utopia]{mathdesign}       % Adobe Utopia font (as in the paper)
+\RequirePackage{microtype}                      % Better line breaking and spacing
+\RequirePackage{dirtytalk}                      % For inline quotations: \say{...}
+
+% Block paragraphs: no indent, a gap between paragraphs
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65\baselineskip plus 2pt minus 1pt}
+
+% Avoid single lines stranded at the top or bottom of a page
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+% Date in British format, e.g. 3 December 2026
+\newcommand{\ukdate}{\number\day~\ifcase\month\or January\or February\or March\or
+    April\or May\or June\or July\or August\or September\or October\or November\or
+    December\fi~\number\year}
+
+
+% ------------------------------------------------------------------------------
+% 2. Page layout, colours & links
+% ------------------------------------------------------------------------------
+\RequirePackage[dvipsnames]{xcolor}
+\definecolor{maroon}{rgb}{0.5, 0.0, 0.0}        % Accent colour (as in the paper)
+\definecolor{lettergrey}{gray}{0.35}            % Secondary text
+
+\RequirePackage{geometry}
+\geometry{
+    a4paper,
+    left       = 2.5cm,
+    right      = 2.5cm,
+    top        = 1.6cm,
+    bottom     = 2.5cm,
+    headheight = 14pt,
+    headsep    = 0.6cm,
+    footskip   = 1cm
+}
+
+
+% ------------------------------------------------------------------------------
+% 3. Graphics & lists
+% ------------------------------------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=0pt}
+\setlist[enumerate]{noitemsep, topsep=0pt}
+
+\RequirePackage{fancyhdr}
+
+% hyperref should be loaded late
+\RequirePackage[colorlinks=true]{hyperref}
+\hypersetup{
+    urlcolor   = maroon,
+    linkcolor  = maroon,
+    citecolor  = maroon
+}
+
+
+% ------------------------------------------------------------------------------
+% 4. Letter fields
+% ------------------------------------------------------------------------------
+% Sender (you)
+\def\lt@name{}            \newcommand{\sendername}[1]{\def\lt@name{#1}}
+\def\lt@position{}        \newcommand{\senderposition}[1]{\def\lt@position{#1}}
+\def\lt@address{}         \newcommand{\senderaddress}[1]{\def\lt@address{#1}}
+\def\lt@email{}           \newcommand{\senderemail}[1]{\def\lt@email{#1}}
+\def\lt@phone{}           \newcommand{\senderphone}[1]{\def\lt@phone{#1}}
+\def\lt@website{}         \newcommand{\senderwebsite}[1]{\def\lt@website{#1}}
+
+% Recipient: \recipient{Name}{Address lines separated by \\}
+\def\lt@toname{}
+\def\lt@toaddress{}
+\newcommand{\recipient}[2]{\def\lt@toname{#1}\def\lt@toaddress{#2}}
+
+% Date, subject line, logo and (optional) signature image
+\def\lt@date{\ukdate}     \newcommand{\letterdate}[1]{\def\lt@date{#1}}
+\def\lt@subject{}         \newcommand{\subject}[1]{\def\lt@subject{#1}}
+\def\lt@logo{}            \newcommand{\letterlogo}[1]{\def\lt@logo{#1}}
+\def\lt@sigimage{}        \newcommand{\signatureimage}[1]{\def\lt@sigimage{#1}}
+
+% Adjustable dimensions
+\newlength{\logowidth}         \setlength{\logowidth}{6cm}
+\newlength{\signaturespace}    \setlength{\signaturespace}{2.2\baselineskip}
+\newlength{\signatureheight}   \setlength{\signatureheight}{1.3cm}
+
+
+% ------------------------------------------------------------------------------
+% 5. Letter components
+% ------------------------------------------------------------------------------
+% Letterhead: logo top left, sender's details top right, thin rule beneath
+\newcommand{\lt@letterhead}{%
+    \noindent
+    \begin{minipage}[t]{0.5\textwidth}
+        \vspace{0pt}%
+        \ifx\lt@logo\@empty\else
+            \includegraphics[width=\logowidth]{\lt@logo}%
+        \fi
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \vspace{0pt}%
+        \raggedleft\small
+        {\bfseries\lt@name}\par
+        \color{lettergrey}%
+        \ifx\lt@position\@empty\else \lt@position\par \fi
+        \ifx\lt@address\@empty\else  \lt@address\par\vspace{0.4em} \fi
+        \ifx\lt@email\@empty\else    \href{mailto:\lt@email}{\lt@email}\par \fi
+        \ifx\lt@phone\@empty\else    \lt@phone\par \fi
+        \ifx\lt@website\@empty\else  \href{https://\lt@website}{\lt@website}\par \fi
+    \end{minipage}
+    \par\nobreak\vspace{0.5em}
+    \noindent{\color{maroon}\rule{\textwidth}{0.6pt}}
+    \par\vspace{0.8cm}%
+}
+
+% \opening{Dear Professor Smith,}
+% Prints the letterhead, recipient, date, subject line and salutation.
+\newcommand{\opening}[1]{%
+    \thispagestyle{empty}%
+    \lt@letterhead
+    % Recipient (left) and date (right)
+    \noindent
+    \begin{minipage}[t]{0.62\textwidth}
+        \raggedright
+        \lt@toname
+        \ifx\lt@toaddress\@empty\else \\ \lt@toaddress \fi
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.35\textwidth}
+        \raggedleft\lt@date
+    \end{minipage}
+    \par\vspace{0.7cm}%
+    % Subject line (optional)
+    \ifx\lt@subject\@empty\else
+        {\bfseries\lt@subject}\par
+    \fi
+    % Salutation
+    #1\par
+}
+
+% \closing{Yours sincerely,}
+% Prints the complimentary close, signature and typed name. The block is kept
+% together and attached to the last paragraph of the letter.
+\newcommand{\closing}[1]{%
+    \par\nobreak
+    \noindent
+    \begin{minipage}{\textwidth}
+        #1\par
+        \ifx\lt@sigimage\@empty
+            \vspace{\signaturespace}%
+        \else
+            \vspace{0.3\baselineskip}%
+            \includegraphics[height=\signatureheight]{\lt@sigimage}\par
+            \vspace{0.2\baselineskip}%
+        \fi
+        \lt@name\par
+        \ifx\lt@position\@empty\else {\color{lettergrey}\lt@position}\par \fi
+    \end{minipage}\par
+}
+
+% \enclosures{CV; research statement} -- list of enclosed documents
+\newcommand{\enclosures}[1]{%
+    \par\nobreak\vspace{0.5\baselineskip}%
+    {\small\textbf{Enclosures:} #1}\par
+}
+
+% \cc{Name} -- copied recipients
+\newcommand{\cc}[1]{%
+    \par\nobreak
+    {\small\textbf{cc:} #1}\par
+}
+
+
+% ------------------------------------------------------------------------------
+% 6. Page styles
+% ------------------------------------------------------------------------------
+% First page: letterhead only (set by \opening). Later pages: recipient, date
+% and page number at the top, as is customary for continuation sheets.
+\fancypagestyle{continuation}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyhead[L]{\small\color{lettergrey}\lt@toname}%
+    \fancyhead[R]{\small\color{lettergrey}\lt@date\quad Page~\thepage}%
+}
+\pagestyle{continuation}
+
+
+% ------------------------------------------------------------------------------
+% 7. PDF metadata
+% ------------------------------------------------------------------------------
+\AtBeginDocument{%
+    \ifx\lt@subject\@empty
+        \def\lt@pdftitle{Letter to \lt@toname}%
+    \else
+        \let\lt@pdftitle\lt@subject
+    \fi
+    \hypersetup{
+        pdfauthor  = {\lt@name},
+        pdftitle   = {\lt@pdftitle}
+    }%
+}
+
+\endinput
